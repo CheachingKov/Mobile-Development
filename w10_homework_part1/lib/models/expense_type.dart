@@ -1,0 +1,1 @@
+enum Expensetype {food, travel, leisure, work}
