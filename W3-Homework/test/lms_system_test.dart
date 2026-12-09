@@ -11,10 +11,7 @@ void main() {
 
   group('Student tests', () {
     test('Add a student successfully', () {
-      lms.addStudent(
-        studentId: 'S001',
-        studentName: 'Dara',
-      );
+      lms.addStudent(studentId: 'S001', studentName: 'Dara');
 
       expect(lms.students.length, 1);
       expect(lms.students.first.id, 'S001');
@@ -22,25 +19,13 @@ void main() {
     });
 
     test('Cannot add a student with duplicate ID', () {
-      lms.addStudent(
-        studentId: 'S001',
-        studentName: 'Dara',
-      );
+      lms.addStudent(studentId: 'S001', studentName: 'Dara');
 
-      expect(
-        () => lms.addStudent(
-          studentId: 'S001',
-          studentName: 'Sokha',
-        ),
-        throwsException,
-      );
+      expect(() => lms.addStudent(studentId: 'S001', studentName: 'Sokha') ,throwsException );
     });
 
     test('Remove a student successfully', () {
-      lms.addStudent(
-        studentId: 'S001',
-        studentName: 'Dara',
-      );
+      lms.addStudent(studentId: 'S001', studentName: 'Dara');
 
       lms.removeStudent(studentId: 'S001');
 

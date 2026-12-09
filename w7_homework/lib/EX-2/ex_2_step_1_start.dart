@@ -9,16 +9,27 @@ void main() => runApp(MaterialApp(
         ),
         body: Column(
           children: [
-            FavoriteCard(),
-            FavoriteCard(),
-            FavoriteCard()
+            FavoriteCard(
+              title: "First Card",
+              description: "First description",
+            ),
+            FavoriteCard(
+              title: "Second Card",
+              description: "Second description",
+            ),
+            FavoriteCard(
+              title: "Third Card",
+              description: "Third description",
+            )
           ],
         ),
       ),
     ));
 
 class FavoriteCard extends StatefulWidget {
-  const new({super.key});
+  final String title;
+  final String description;
+  const new({super.key, required this.title, required this.description});
 
   @override
   State<FavoriteCard> createState() => _FavoriteCardState();
@@ -26,6 +37,20 @@ class FavoriteCard extends StatefulWidget {
 
 class _FavoriteCardState extends State<FavoriteCard> {
   bool isFavorite = false;
+
+  IconData get favoriteIcon{
+    if(isFavorite){
+      return Icons.favorite;
+    }
+    return Icons.favorite_border;
+  }
+
+  Color get favoriteColor{
+    if(isFavorite){
+      return Colors.red;
+    }
+    return Colors.grey;
+  }
 
   void setFavorite(){
       setState(() {
@@ -41,26 +66,26 @@ class _FavoriteCardState extends State<FavoriteCard> {
         border: Border(
           bottom: BorderSide(width: 1, color: Colors.grey.shade700))
         ),
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('title'),
-              Text('description'),
-            ],
-          ),
-          IconButton(
-            onPressed: setFavorite,
-            icon: Icon(
-              isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: isFavorite ? Colors.red : Colors.grey,
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(widget.title),
+                Text(widget.description)
+              ],
+            ),
+            IconButton(
+              onPressed: setFavorite,
+              icon: Icon(
+                favoriteIcon,
+                color: favoriteColor,
+              )
             )
-          )
-        ],        
-      ),
-    );
+          ],        
+        ),
+      );
   }
 }
