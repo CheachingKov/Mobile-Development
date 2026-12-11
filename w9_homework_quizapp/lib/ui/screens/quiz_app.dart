@@ -23,7 +23,6 @@ class _QuizAppState extends State<QuizApp> {
 
   void onStartPressed() {
     setState(() {
-      widget.quizService.resetAnswers();
       currentQuestionIndex = 0;
       currentScreen = QuizScreenState.question;
     });
